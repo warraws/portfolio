@@ -1,179 +1,662 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Евгений | Сайты под ключ для бизнеса</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-amber-400 selection:text-zinc-950">
+  <title>Евгений Осипчук — Сайты, магазины и учёт заказов в таблицах</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0b0e;
+      --surface: #12151b;
+      --surface-2: #191d25;
+      --border: #252a36;
+      --text: #f4f5f7;
+      --muted: #9ca3af;
+      --accent: #ff4d1c;
+      --accent-hover: #e13e11;
+      --ok: #22c55e;
+    }
 
-  <!-- Шапка -->
-  <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-      <a href="#" class="text-base font-bold tracking-tight text-white sm:text-lg">
-        Евгений <span class="text-amber-400">/</span> Сайты для бизнеса
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(10, 11, 14, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text);
+      background: var(--surface-2);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 80% 18%, rgba(255, 77, 28, 0.13), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.3rem, 4.8vw, 3.8rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .hero-card h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-list span:first-child {
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 62px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 640px;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(255, 77, 28, 0.12);
+      padding: 4px 9px;
+      border-radius: 5px;
+    }
+
+    /* Featured Case */
+    .case-box {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .case-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ok);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .case-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.7rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .case-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .pipeline {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .pipeline-label {
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .case-points {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .case-points li {
+      padding-left: 16px;
+      position: relative;
+      color: var(--muted);
+    }
+
+    .case-points li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    .case-points strong {
+      color: var(--text);
+    }
+
+    /* Contact Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .contact-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .contact-item span:first-child {
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-note {
+      font-size: 0.84rem;
+      color: var(--ok);
+      display: none;
+      margin-top: 6px;
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 840px) {
+      .hero-grid,
+      .case-box,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Евгений Осипчук</span>
       </a>
-      <nav class="hidden items-center gap-6 text-sm text-zinc-400 md:flex">
-        <a href="#cases" class="hover:text-white transition">Примеры</a>
-        <a href="#process" class="hover:text-white transition">Как работаем</a>
-        <a href="#price" class="hover:text-white transition">Стоимость</a>
+      <nav class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#contact">Связаться</a>
       </nav>
-      <a href="https://wa.me/77073533684?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0"
-         target="_blank"
-         class="rounded-xl bg-amber-400 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition">
-        Написать
-      </a>
+      <a href="#contact" class="btn btn-primary">Обсудить задачу</a>
     </div>
   </header>
 
-  <!-- Главный экран -->
-  <section class="mx-auto max-w-5xl px-4 pt-16 pb-20 sm:pt-24 sm:pb-24">
-    <div class="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-3.5 py-1.5 text-xs text-zinc-300">
-      <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-      Алматы • Срок запуска 2–3 дня
-    </div>
-
-    <h1 class="mt-6 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-6xl">
-      Продающие сайты для локального бизнеса под ключ
-    </h1>
-
-    <p class="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-      Собираю аккуратные, быстрые сайты для кофеен, барбершопов, детейлинга и сферы услуг.
-      Адаптив под смартфон, быстрая запись через WhatsApp и подключение домена.
-    </p>
-
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href="#cases"
-         class="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition">
-        Смотреть примеры
-      </a>
-      <a href="#price"
-         class="rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm font-semibold text-white hover:border-zinc-700 transition">
-        Узнать цену
-      </a>
-    </div>
-  </section>
-
-  <!-- Примеры работ -->
-  <section id="cases" class="mx-auto max-w-5xl px-4 py-16 border-t border-zinc-900">
-    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-amber-400">Портфолио</p>
-        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Готовые концепты</h2>
-      </div>
-      <p class="text-sm text-zinc-400">Откройте любой сайт — можно адаптировать под ваш бренд</p>
-    </div>
-
-    <div class="mt-8 grid gap-6 md:grid-cols-3">
-      <!-- Барбершоп -->
-      <div class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <span class="rounded-md bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-300">Барбершоп</span>
-          <h3 class="mt-4 text-xl font-bold text-white">Monochrome Barber</h3>
-          <p class="mt-2 text-sm leading-relaxed text-zinc-400">
-            Стильный лендинг мужской студии с услугами, атмосферой и быстрой записью через WhatsApp.
+          <div class="pill">Алматы • Веб-разработка и автоматизация учёта</div>
+          <h1>Сайты, мини-магазины и запись заказов в таблицы.</h1>
+          <p>
+            Собираю быстрые сайты и каталоги под локальный бизнес: клиент оформляет заказ или заявку на сайте, а данные сразу падают в Google Таблицу со статусами — без дорогих CMS и сложных админок.
           </p>
+          <div class="hero-actions">
+            <a href="#cases" class="btn btn-primary">Смотреть кейс STEP ARCHIVE</a>
+            <a href="#services" class="btn btn-outline">Что я делаю</a>
+          </div>
         </div>
-        <a href="https://monochrome-barber-booking.vercel.app" target="_blank"
-           class="mt-6 inline-flex items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800/80 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-700 transition">
-          Открыть сайт →
-        </a>
-      </div>
 
-      <!-- Кофейня -->
-      <div class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
-        <div>
-          <span class="rounded-md bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-300">Кофейня</span>
-          <h3 class="mt-4 text-xl font-bold text-white">Coffee & Space</h3>
-          <p class="mt-2 text-sm leading-relaxed text-zinc-400">
-            Уютная презентация кофейни с меню, локацией и удобными кнопками связи с гостями.
+        <div class="card hero-card">
+          <h2>Почему связка с таблицами удобна</h2>
+          <p>
+            Не нужно платить за громоздкие панели управления или разбираться в сложной системе ради учёта заказов.
           </p>
-        </div>
-        <a href="https://screenshot-perfect-xi-five.vercel.app" target="_blank"
-           class="mt-6 inline-flex items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800/80 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-700 transition">
-          Открыть сайт →
-        </a>
-      </div>
-
-      <!-- Детейлинг -->
-      <div class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
-        <div>
-          <span class="rounded-md bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-300">Автодетейлинг</span>
-          <h3 class="mt-4 text-xl font-bold text-white">Orange Garage Detailing</h3>
-          <p class="mt-2 text-sm leading-relaxed text-zinc-400">
-            Сайт детейлинг-центра с описанием услуг по уходу за авто и быстрой заявкой в мессенджер.
-          </p>
-        </div>
-        <a href="https://orange-garage-detailing.vercel.app" target="_blank"
-           class="mt-6 inline-flex items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800/80 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-700 transition">
-          Открыть сайт →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Этапы работы -->
-  <section id="process" class="mx-auto max-w-5xl px-4 py-16 border-t border-zinc-900">
-    <p class="text-xs font-semibold uppercase tracking-wider text-amber-400">Процесс</p>
-    <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Как проходит запуск</h2>
-
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-5">
-        <div class="text-sm font-bold text-amber-400">01</div>
-        <h3 class="mt-2 font-semibold text-white">Обсуждаем задачу</h3>
-        <p class="mt-1.5 text-sm text-zinc-400">Выбираете стиль и формат под ваш бизнес без сложных ТЗ.</p>
-      </div>
-      <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-5">
-        <div class="text-sm font-bold text-amber-400">02</div>
-        <h3 class="mt-2 font-semibold text-white">Собираю сайт</h3>
-        <p class="mt-1.5 text-sm text-zinc-400">Подставляю ваши фото, прайс, адрес и ссылки на соцсети.</p>
-      </div>
-      <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-5">
-        <div class="text-sm font-bold text-amber-400">03</div>
-        <h3 class="mt-2 font-semibold text-white">Проверяем вместе</h3>
-        <p class="mt-1.5 text-sm text-zinc-400">Смотрите готовый сайт на телефоне и компьютере, вносим правки.</p>
-      </div>
-      <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-5">
-        <div class="text-sm font-bold text-amber-400">04</div>
-        <h3 class="mt-2 font-semibold text-white">Запускаем в работу</h3>
-        <p class="mt-1.5 text-sm text-zinc-400">Публикуем сайт и при необходимости подключаем ваш домен.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Стоимость -->
-  <section id="price" class="mx-auto max-w-5xl px-4 py-16 border-t border-zinc-900">
-    <div class="rounded-3xl border border-zinc-800 bg-gradient-to-b from-zinc-900 to-zinc-950 p-8 sm:p-10">
-      <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-        <div>
-          <span class="rounded-full bg-amber-400/15 px-3 py-1 text-xs font-semibold text-amber-300">
-            Тариф «Старт»
-          </span>
-          <h2 class="mt-4 text-2xl font-bold text-white sm:text-3xl">Сайт под ключ — от 35 000 ₸</h2>
-          <ul class="mt-4 space-y-2 text-sm text-zinc-300">
-            <li>• Адаптивная вёрстка под телефоны, планшеты и ПК</li>
-            <li>• Кнопки быстрой связи (WhatsApp, карты, соцсети)</li>
-            <li>• Срок разработки — 2–3 дня</li>
+          <ul class="spec-list">
+            <li><span>Заявки и заказы</span><strong>Сразу в Google Таблице</strong></li>
+            <li><span>Работа менеджера</span><strong>Статусы и фильтры</strong></li>
+            <li><span>Хостинг и запуск</span><strong>Быстрый деплой на Vercel</strong></li>
+            <li><span>Формат</span><strong>Под задачу бизнеса</strong></li>
           </ul>
         </div>
-        <div class="shrink-0">
-          <a href="https://wa.me/77073533684?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BE%D1%82%2035%20000%20%E2%82%B8"
-             target="_blank"
-             class="inline-block rounded-2xl bg-amber-400 px-6 py-4 text-center text-sm font-bold text-zinc-950 hover:bg-amber-300 transition">
-            Заказать сайт в WhatsApp
-          </a>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Направления работы</h2>
+          <p class="section-sub">
+            Подходит магазинам одежды и обуви, локальным брендам, шоурумам и сервисам, которым важен порядок в заявках.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="card service-card">
+            <h3>Сайты с заказами в таблицу</h3>
+            <p>
+              Формы заявок и корзины, которые автоматически отправляют данные в Google Таблицу с датой, контактами, позициями и статусами обработки.
+            </p>
+            <span class="tag">Google Sheets + Apps Script</span>
+          </article>
+
+          <article class="card service-card">
+            <h3>Мини-магазины и каталоги</h3>
+            <p>
+              Витрины с фильтрацией, выбором размеров или параметров, расчётом суммы в корзине и удобным оформлением заказа с телефона и ПК.
+            </p>
+            <span class="tag">Адаптивный фронтенд</span>
+          </article>
+
+          <article class="card service-card">
+            <h3>Передача и доработка под ключ</h3>
+            <p>
+              Настраиваю таблицу под рабочий процесс команды, переношу на аккаунт заказчика и при необходимости подключаю дополнительные уведомления.
+            </p>
+            <span class="tag">Готово к передаче клиенту</span>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Подвал -->
-  <footer class="border-t border-zinc-900 py-8 text-center text-xs text-zinc-500">
-    <div class="mx-auto max-w-5xl px-4">
-      Евгений • Веб-разработка для малого бизнеса
+    <section id="cases" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Избранный кейс</h2>
+          <p class="section-sub">
+            Реальный пример витрины с корзиной и отправкой заказов в таблицу учёта.
+          </p>
+        </div>
+
+        <div class="card case-box">
+          <div>
+            <div class="case-badge">Запущен • Живой пример</div>
+            <h3 class="case-title">STEP ARCHIVE — магазин кроссовок (Алматы)</h3>
+            <p class="case-desc">
+              Интернет-магазин оригинальных кроссовок с каталогом по брендам, выбором размера EU, корзиной с пересчётом количества и отправкой заказа в таблицу менеджера.
+            </p>
+
+            <div class="pipeline">
+              <span class="pipeline-label">Как устроен поток заказа</span>
+              <strong>Сайт на Vercel</strong> → <strong>POST-запрос в Google Apps Script</strong> → <strong>Строка в таблице «Заказы STEP ARCHIVE»</strong>
+            </div>
+
+            <div class="hero-actions">
+              <a href="https://testmagazin-ashy.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Открыть сайт магазина
+              </a>
+              <a href="#contact" class="btn btn-outline">Хочу похожий проект</a>
+            </div>
+          </div>
+
+          <ul class="case-points">
+            <li><strong>Витрина и фильтры:</strong> быстрый отбор по брендам (Nike, Jordan, New Balance, adidas, ASICS) и выбор нужного размера EU прямо в карточке.</li>
+            <li><strong>Корзина и оформление:</strong> изменение количества пар, расчёт итога в тенге, выбор доставки по Алматы/РК и способа оплаты.</li>
+            <li><strong>Удобная таблица заказов:</strong> закреплённая шапка, выпадающий список статусов (<em>Новый</em>, <em>Оплачен</em>, <em>Отправлен</em>, <em>Выдан</em>, <em>Отменён</em>) и перенос списка товаров.</li>
+            <li><strong>Гибкое развитие:</strong> каталог легко обновлять под остатки, а при желании к таблице подключаются уведомления в Telegram.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div class="card">
+          <h2 class="section-title" style="font-size: 1.55rem;">Контакты</h2>
+          <p class="section-sub" style="margin-bottom: 8px;">
+            Напиши, какой проект нужен: лендинг с заявками в таблицу, мини-каталог или доработка текущего сайта.
+          </p>
+
+          <div class="contact-links">
+            <!-- ЗАМЕНИ НА СВОЙ TELEGRAM, ПОЧТУ И GITHUB -->
+            <a href="https://t.me/your_username" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <span>Telegram</span>
+              <strong>@your_username</strong>
+            </a>
+            <a href="mailto:your@email.com" class="contact-item">
+              <span>Почта</span>
+              <strong>your@email.com</strong>
+            </a>
+            <a href="https://github.com/warraws" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <span>GitHub</span>
+              <strong>github.com/warraws</strong>
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="font-size: 1.55rem; margin-bottom: 12px;">Короткий бриф</h2>
+          <form class="form-grid" id="briefForm">
+            <div class="field">
+              <label for="bName">Ваше имя</label>
+              <input id="bName" type="text" placeholder="Как к вам обращаться" required />
+            </div>
+            <div class="field">
+              <label for="bType">Задача</label>
+              <select id="bType">
+                <option value="Сайт / форма с заказами в Google Таблицу">Сайт / форма с заказами в Google Таблицу</option>
+                <option value="Мини-магазин с корзиной">Мини-магазин с корзиной</option>
+                <option value="Свой проект / доработка">Свой проект / доработка</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bMsg">Что продаёте или какая задача</label>
+              <textarea id="bMsg" placeholder="Например: магазин одежды в Алматы, нужно принимать заказы с выбором размера и вести их в таблице..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Сформировать текст для отправки</button>
+            <div class="form-note" id="briefCopied">Текст заявки скопирован — вставь его в Telegram или почту.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>Евгений Осипчук • Сайты и учёт заказов в таблицах</div>
+      <div>Алматы</div>
     </div>
   </footer>
 
+  <script>
+    document.getElementById("briefForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("bName").value.trim();
+      const type = document.getElementById("bType").value;
+      const msg = document.getElementById("bMsg").value.trim() || "Без описания";
+      const summary = `Имя: ${name}\nЗадача: ${type}\nДетали: ${msg}`;
+
+      try {
+        await navigator.clipboard.writeText(summary);
+      } catch (_) {}
+
+      const note = document.getElementById("briefCopied");
+      note.style.display = "block";
+    });
+  </script>
 </body>
 </html>
