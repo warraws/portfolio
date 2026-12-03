@@ -115,6 +115,11 @@
       transition: 0.2s ease;
     }
 
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+    }
+
     .btn-primary {
       background: var(--accent);
       color: #fff;
@@ -286,6 +291,7 @@
       grid-template-columns: 1.15fr 0.85fr;
       gap: 28px;
       align-items: start;
+      margin-bottom: 24px;
     }
 
     .case-badge {
@@ -358,6 +364,40 @@
 
     .case-points strong {
       color: var(--text);
+    }
+
+    /* Other Cases Grid */
+    .other-cases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .mini-case {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mini-case h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+    }
+
+    .mini-case p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .mini-case-foot {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     /* Contact Form */
@@ -486,7 +526,7 @@
             Собираю быстрые сайты и каталоги под локальный бизнес: клиент оформляет заказ или заявку на сайте, а данные сразу падают в Google Таблицу со статусами — без дорогих CMS и сложных админок.
           </p>
           <div class="hero-actions">
-            <a href="#cases" class="btn btn-primary">Смотреть кейс STEP ARCHIVE</a>
+            <a href="#cases" class="btn btn-primary">Смотреть кейсы</a>
             <a href="#services" class="btn btn-outline">Что я делаю</a>
           </div>
         </div>
@@ -546,15 +586,15 @@
     <section id="cases" class="section">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">Избранный кейс</h2>
+          <h2 class="section-title">Кейсы и проекты</h2>
           <p class="section-sub">
-            Реальный пример витрины с корзиной и отправкой заказов в таблицу учёта.
+            Основной проект с записью заказов в таблицу и дополнительные работы из практики.
           </p>
         </div>
 
         <div class="card case-box">
           <div>
-            <div class="case-badge">Запущен • Живой пример</div>
+            <div class="case-badge">Главный кейс • Живой пример</div>
             <h3 class="case-title">STEP ARCHIVE — магазин кроссовок (Алматы)</h3>
             <p class="case-desc">
               Интернет-магазин оригинальных кроссовок с каталогом по брендам, выбором размера EU, корзиной с пересчётом количества и отправкой заказа в таблицу менеджера.
@@ -579,6 +619,45 @@
             <li><strong>Удобная таблица заказов:</strong> закреплённая шапка, выпадающий список статусов (<em>Новый</em>, <em>Оплачен</em>, <em>Отправлен</em>, <em>Выдан</em>, <em>Отменён</em>) и перенос списка товаров.</li>
             <li><strong>Гибкое развитие:</strong> каталог легко обновлять под остатки, а при желании к таблице подключаются уведомления в Telegram.</li>
           </ul>
+        </div>
+
+        <!-- ЗАМЕНИ ОПИСАНИЯ И ССЫЛКИ НИЖЕ НА СВОИ ТРИ ПРОШЛЫХ ПРОЕКТА -->
+        <div class="other-cases">
+          <article class="card mini-case">
+            <span class="tag">Проект 2</span>
+            <h3>Название прошлого сайта 1</h3>
+            <p>
+              Коротко напиши, для какой задачи делался сайт, что реализовано (вёрстка, формы, логика, адаптив) и какой был результат.
+            </p>
+            <div class="mini-case-foot">
+              <span style="color: var(--muted); font-size: 0.8rem;">Веб / Фронтенд</span>
+              <a href="#contact" class="btn btn-outline btn-sm">Ссылка / детали</a>
+            </div>
+          </article>
+
+          <article class="card mini-case">
+            <span class="tag">Проект 3</span>
+            <h3>Название прошлого сайта 2</h3>
+            <p>
+              Коротко напиши, какие блоки или функции собраны на проекте и под какое устройство/сценарий он заточен.
+            </p>
+            <div class="mini-case-foot">
+              <span style="color: var(--muted); font-size: 0.8rem;">Веб-приложение</span>
+              <a href="#contact" class="btn btn-outline btn-sm">Ссылка / детали</a>
+            </div>
+          </article>
+
+          <article class="card mini-case">
+            <span class="tag">Проект 4</span>
+            <h3>Название прошлого сайта 3</h3>
+            <p>
+              Коротко опиши третий проект: интерфейс, интерактив или практическую задачу, которую он закрывает.
+            </p>
+            <div class="mini-case-foot">
+              <span style="color: var(--muted); font-size: 0.8rem;">Практика</span>
+              <a href="#contact" class="btn btn-outline btn-sm">Ссылка / детали</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
