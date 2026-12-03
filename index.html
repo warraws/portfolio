@@ -481,7 +481,18 @@
       font-size: 0.84rem;
       color: var(--bright);
       display: none;
+      margin-top: 4px;
+    }
+
+    .send-actions {
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-top: 6px;
+    }
+
+    .send-actions.visible {
+      display: flex;
     }
 
     footer {
@@ -684,8 +695,8 @@
               <span>Telegram</span>
               <strong>@L1neS00</strong>
             </a>
-            <a href="mailto:osipchukevgenii@gmail.com" class="contact-item">
-              <span>Почта</span>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=osipchukevgenii@gmail.com&su=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0-%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <span>Почта (Gmail)</span>
               <strong>osipchukevgenii@gmail.com</strong>
             </a>
             <a href="https://github.com/warraws" target="_blank" rel="noopener noreferrer" class="contact-item">
@@ -703,6 +714,13 @@
               <input id="bName" type="text" placeholder="Как к вам обращаться" required />
             </div>
             <div class="field">
+              <label for="bChannel">Куда открыть после заполнения</label>
+              <select id="bChannel">
+                <option value="tg">Telegram (@L1neS00)</option>
+                <option value="gmail">Gmail (osipchukevgenii@gmail.com)</option>
+              </select>
+            </div>
+            <div class="field">
               <label for="bType">Задача</label>
               <select id="bType">
                 <option value="Сайт / форма с заказами в Google Таблицу">Сайт / форма с заказами в Google Таблицу</option>
@@ -714,8 +732,12 @@
               <label for="bMsg">Что продаёте или какая задача</label>
               <textarea id="bMsg" placeholder="Например: магазин одежды в Алматы, нужно принимать заказы с выбором размера и вести их в таблице..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">Сформировать текст для отправки</button>
-            <div class="form-note" id="briefCopied">Текст заявки скопирован — вставь его в Telegram или почту.</div>
+            <button type="submit" class="btn btn-primary">Скопировать и перейти к отправке</button>
+            <div class="form-note" id="briefCopied">Текст заявки скопирован в буфер обмена. Если окно не открылось автоматически — нажми кнопку ниже:</div>
+            <div class="send-actions" id="sendActions">
+              <a id="tgDirectBtn" href="https://t.me/L1neS00" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Открыть Telegram</a>
+              <a id="gmailDirectBtn" href="https://mail.google.com/mail/?view=cm&fs=1&to=osipchukevgenii@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Открыть Gmail</a>
+            </div>
           </form>
         </div>
       </div>
@@ -733,6 +755,7 @@
     document.getElementById("briefForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("bName").value.trim();
+      const channel = document.getElementById("bChannel").value;
       const type = document.getElementById("bType").value;
       const msg = document.getElementById("bMsg").value.trim() || "Без описания";
       const summary = `Имя: ${name}\nЗадача: ${type}\nДетали: ${msg}`;
@@ -741,8 +764,18 @@
         await navigator.clipboard.writeText(summary);
       } catch (_) {}
 
-      const note = document.getElementById("briefCopied");
-      note.style.display = "block";
+      const subject = encodeURIComponent(`Заявка с портфолио: ${type} — ${name}`);
+      const body = encodeURIComponent(summary);
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=osipchukevgenii@gmail.com&su=${subject}&body=${body}`;
+      const tgUrl = "https://t.me/L1neS00";
+
+      document.getElementById("gmailDirectBtn").href = gmailUrl;
+      document.getElementById("tgDirectBtn").href = tgUrl;
+      document.getElementById("briefCopied").style.display = "block";
+      document.getElementById("sendActions").classList.add("visible");
+
+      const targetUrl = channel === "gmail" ? gmailUrl : tgUrl;
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
     });
   </script>
 </body>
